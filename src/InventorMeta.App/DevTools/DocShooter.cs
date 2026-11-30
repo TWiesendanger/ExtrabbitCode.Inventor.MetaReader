@@ -242,6 +242,10 @@ internal static class DocShooter
                 if (asm != null)
                 {
                     ShootSupport.ClearRedlineMarkup(asm);
+                    // The run's settings are ephemeral defaults (engine = Ask), so on a cache miss
+                    // with Inventor installed the first-use chooser would pop up and block the shot.
+                    // Pin the built-in converter: deterministic, and no Inventor session involved.
+                    Viewer3D.ViewerSettings.Engine = Viewer3D.SvfEngine.Local;
 
                     w.ShootCloseAllTabs();
                     w.ShootOpen(asm);
@@ -280,12 +284,27 @@ internal static class DocShooter
                     await Task.Delay(2600);
                     if (w.CurrentView is { } ipartsView)
                     {
+                        // The graph opens with the root collapsed, and the layout is whatever the
+                        // reference shots left behind (Network): expand, go Left-Right, and fit so
+                        // the iPart factory and members are all visible.
+                        ipartsView.ShootExpandGraph();
+                        await Task.Delay(1500);
+                        ipartsView.ShootSetGraphLayout(GraphLayout.LeftRight);
+                        await Task.Delay(2500);
+                        ipartsView.ShootFitGraph();
+                        await Task.Delay(1400);
                         await CaptureWithGraph(w, ipartsView, "app__iparts", theme, outDir);
                     }
                     w.ShootResize(1840, 1180);
                     await Task.Delay(300);
                 }
             }
+
+            // 8. The "generating with Inventor" state (one dark shot, as the docs show it). Needs
+            // Inventor and a model with no exact viewable cached yet - a run generates one, so the
+            // next run picks the next uncached candidate (delete its svf-cache entry to reuse it).
+            // Not the iLogic sample: its event-triggered rules hang the hidden Inventor on open.
+            await ShootGeneratingAsync(w, [ipartAsm, tnp, sampleAsm, part], outDir);
         }
         catch (Exception ex)
         {
@@ -296,6 +315,50 @@ internal static class DocShooter
         {
             Application.Current.Exit();
         }
+    }
+
+    /// <summary>Opens the 3D view on an uncached model with the Inventor engine, captures the
+    /// "Generating the 3D view with Inventor …" screen as <c>app__viewer3d-generating.png</c>, then
+    /// waits for the generation to finish so no dedicated Inventor is left running when the app exits.
+    /// Skipped (old image kept) when Inventor isn't installed or every candidate is already cached.</summary>
+    private static async Task ShootGeneratingAsync(MainWindow w, string?[] candidates, string outDir)
+    {
+        var installs = Viewer3D.InventorInstalls.Detect();
+        if (installs.Count == 0) { return; }
+        int newest = 0;
+        foreach (var i in installs) { newest = Math.Max(newest, i.Year); }
+
+        Viewer3D.SvfStore store = new(Viewer3D.ViewerSettings.NetworkPath);
+        string? model = null;
+        foreach (string? c in candidates)
+        {
+            if (c != null && store.FindBubble(Viewer3D.SvfStore.ComputeKey(c)) == null) { model = c; break; }
+        }
+        if (model == null) { return; }
+
+        // Ephemeral settings: pin the engine and release so no chooser / version prompt appears.
+        Viewer3D.ViewerSettings.Engine = Viewer3D.SvfEngine.Inventor;
+        Viewer3D.ViewerSettings.InventorYear = newest;
+        ThemeManager.Apply(w, ElementTheme.Dark);
+        w.ShootCloseAllTabs();
+        w.ShootOpen(model);
+        await Task.Delay(900);
+        if (w.CurrentView is not { } v) { return; }
+
+        v.ShootOpen3D();
+        await Task.Delay(4000);   // hash + engine resolve, then the "Generating…" status is up
+        await Capture(w, "app__viewer3d-generating", ElementTheme.Dark, outDir);
+        File.Move(Path.Combine(outDir, "app__viewer3d-generating-dark.png"),
+                  Path.Combine(outDir, "app__viewer3d-generating.png"), overwrite: true);
+
+        bool ready = false;
+        for (int i = 0; i < 480 && !ready; i++)   // up to 4 min: Inventor start + translation
+        {
+            await Task.Delay(500);
+            ready = await v.ShootViewer3DScriptAsync(ShootSupport.ViewerReadyJs) == "\"1\"";
+        }
+        v.ShootClose3D();
+        await Task.Delay(400);
     }
 
     /// <summary>Drives the redline extension in the viewer page for the markup shot: clears any
