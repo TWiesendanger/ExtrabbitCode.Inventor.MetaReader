@@ -73,7 +73,9 @@ public static class SvfGenerator
             try { L($"Add-in: '{addin.DisplayName}', activated={addin.Activated}"); }
             catch { L("Add-in resolved (couldn't read DisplayName/Activated)."); }
 
-            dynamic doc = app.Documents.Open(filePath, /* OpenVisible */ false);
+            // Inventor resolves a relative path against ITS working directory, not ours, and fails
+            // with E_INVALIDARG - so always hand it an absolute one (e.g. a file from the command line).
+            dynamic doc = app.Documents.Open(Path.GetFullPath(filePath), /* OpenVisible */ false);
             try
             {
                 try { L($"Opened document: {doc.DisplayName}"); } catch { /* ignore */ }
