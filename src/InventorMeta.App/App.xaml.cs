@@ -37,7 +37,7 @@ public partial class App
         };
         AppLog.Init();
         Analytics.Init();
-        Serilog.Log.Information("Inventor MetaReader starting (v{Version})",
+        Serilog.Log.Information("ExtrabbitCode MetaReader starting (v{Version})",
             typeof(App).Assembly.GetName().Version?.ToString() ?? "?");
         Serilog.Log.Information("Environment: {Os}, .NET {Clr}, culture {Culture}, {Cores} cores",
             Environment.OSVersion.VersionString, Environment.Version,
@@ -49,7 +49,7 @@ public partial class App
         {
             try
             {
-                Serilog.Log.Information("Inventor MetaReader exiting");
+                Serilog.Log.Information("ExtrabbitCode MetaReader exiting");
                 Serilog.Log.CloseAndFlush();
             }
             catch { /* shutting down anyway */ }

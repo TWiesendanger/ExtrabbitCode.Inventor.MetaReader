@@ -23,6 +23,13 @@ internal static class WhatsNewDialog
 
     private static readonly Release[] Releases =
     [
+        new("1.4.1",
+        [
+            new("A new name: ExtrabbitCode MetaReader",
+                "The app is now called ExtrabbitCode MetaReader. Nothing else changes - your settings, " +
+                "recent files and cached 3D views carry over.",
+                null),
+        ]),
         new("1.4.0",
         [
             new("See the iLogic inside a file",

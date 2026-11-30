@@ -1,11 +1,11 @@
-# ExtrabbitCode.Inventor.MetaReader - read Inventor files without Inventor
+# ExtrabbitCode MetaReader - read Inventor files without Inventor
 
 [![CI](https://github.com/TWiesendanger/ExtrabbitCode.Inventor.MetaReader/actions/workflows/ci.yml/badge.svg)](https://github.com/TWiesendanger/ExtrabbitCode.Inventor.MetaReader/actions/workflows/ci.yml)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
 [![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Download-0078D4?logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9PLN7B8LKGK4)
 [![License](https://img.shields.io/github/license/TWiesendanger/ExtrabbitCode.Inventor.MetaReader)](LICENSE)
 
-<img src="src/InventorMeta.App/Assets/inventor-meta-1024.png" alt="ExtrabbitCode.Inventor.MetaReader" width="120" align="right" />
+<img src="src/InventorMeta.App/Assets/inventor-meta-1024.png" alt="ExtrabbitCode MetaReader" width="120" align="right" />
 
 Reads metadata out of Autodesk Inventor `.ipt` / `.iam` / `.idw` / `.ipn` files - and neutral
 **STEP** (`.stp` / `.step`) files - directly from their bytes, **no Autodesk Inventor installation

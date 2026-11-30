@@ -44,7 +44,7 @@ public sealed partial class MainWindow
             SystemBackdrop = new MicaBackdrop();
         }
 
-        Title = "Inventor Metadata Viewer";
+        Title = "ExtrabbitCode MetaReader";
         try { Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); }
         catch
         {

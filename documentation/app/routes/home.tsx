@@ -6,7 +6,7 @@ import { storeUrl, extrabbitUrl } from '@/lib/shared';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: 'ExtrabbitCode Inventor MetaReader' },
+    { title: 'ExtrabbitCode MetaReader' },
     {
       name: 'description',
       content:
@@ -27,7 +27,7 @@ export default function Home() {
 
         <div className="flex flex-col items-center gap-3 max-w-xl">
           <h1 className="text-3xl font-bold tracking-tight">
-            ExtrabbitCode Inventor MetaReader
+            ExtrabbitCode MetaReader
           </h1>
           <p className="text-fd-muted-foreground text-base leading-relaxed">
             Read iProperties, references, model states and the preview thumbnail

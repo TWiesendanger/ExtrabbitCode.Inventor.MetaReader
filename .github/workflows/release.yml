@@ -105,7 +105,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Compress-Archive -Path publish/app/* -DestinationPath dist/InventorMetaReader-win-x64.zip
+          Compress-Archive -Path publish/app/* -DestinationPath dist/ExtrabbitCodeMetaReader-win-x64.zip
 
       # Stamp the tag version into the package manifest, then build the Store .msixupload.
       - name: Stamp MSIX version
@@ -130,8 +130,11 @@ jobs:
       - name: Collect .msixupload
         shell: pwsh
         run: |
-          Get-ChildItem src/InventorMeta.App/AppPackages -Recurse -Filter *.msixupload |
-            ForEach-Object { Copy-Item $_.FullName dist/ }
+          # The build names it after the assembly (InventorMeta.App_<ver>_x64.msixupload);
+          # publish it under the product name instead.
+          $pkg = Get-ChildItem src/InventorMeta.App/AppPackages -Recurse -Filter *.msixupload | Select-Object -First 1
+          if (-not $pkg) { throw "No .msixupload was produced" }
+          Copy-Item $pkg.FullName dist/ExtrabbitCodeMetaReader-win-x64.msixupload
           Get-ChildItem dist
 
       - uses: actions/upload-artifact@v4
@@ -157,7 +160,7 @@ jobs:
           body: |
             ## Install
 
-            ### Desktop app - `InventorMetaReader-win-x64.zip`
+            ### Desktop app - `ExtrabbitCodeMetaReader-win-x64.zip`
             Download, unzip anywhere, and run `InventorMeta.App.exe`. Self-contained, no .NET or
             Windows App Runtime needed. *(A Microsoft Store version is the recommended way to get it
             with automatic updates.)*
@@ -167,5 +170,5 @@ jobs:
             Linux/macOS). Self-contained, no .NET required.
 
             ---
-            `InventorMetaReader-win-x64.msixupload` is the **Microsoft Store submission package**
+            `ExtrabbitCodeMetaReader-win-x64.msixupload` is the **Microsoft Store submission package**
             (uploaded in Partner Center) - not for direct install.

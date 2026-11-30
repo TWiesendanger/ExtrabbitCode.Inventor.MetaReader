@@ -222,7 +222,7 @@ public sealed partial class DocumentView
                         $"Path:      {FilePath}{Environment.NewLine}" +
                         $"Engine:    {engineInfo}{Environment.NewLine}" +
                         $"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}{Environment.NewLine}" +
-                        $"App:       Inventor MetaReader {AppInfo.Version}{Environment.NewLine}");
+                        $"App:       ExtrabbitCode MetaReader {AppInfo.Version}{Environment.NewLine}");
                 }
                 catch { /* best effort */ }
             }

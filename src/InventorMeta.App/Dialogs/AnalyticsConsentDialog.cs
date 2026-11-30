@@ -20,7 +20,7 @@ internal static class AnalyticsConsentDialog
         body.Children.Add(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Text = "Help improve Inventor MetaReader by sharing anonymous usage data - which features " +
+            Text = "Help improve ExtrabbitCode MetaReader by sharing anonymous usage data - which features " +
                    "are used and how often. This never includes your file names, paths, property values " +
                    "or any document content, and is hosted in the EU."
         });

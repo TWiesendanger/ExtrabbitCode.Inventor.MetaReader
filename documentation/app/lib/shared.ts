@@ -1,4 +1,4 @@
-export const appName = 'ExtrabbitCode Inventor MetaReader';
+export const appName = 'ExtrabbitCode MetaReader';
 export const extrabbitUrl = 'https://extrabbitcode.com';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';

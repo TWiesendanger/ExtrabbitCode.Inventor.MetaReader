@@ -336,7 +336,7 @@ internal static class DemoTour
 
             // -- back home for a clean outro ----------------------------------------------------
             c0 = clock.ElapsedMilliseconds;
-            w.ShootCaption("Inventor MetaReader, free on the Microsoft Store");
+            w.ShootCaption("ExtrabbitCode MetaReader, free on the Microsoft Store");
             w.ShootCloseAllTabs();
             cursor.ParkOffWindow();
             await Task.Delay(2600);

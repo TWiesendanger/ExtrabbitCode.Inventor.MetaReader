@@ -1,6 +1,6 @@
 # Third-party notices
 
-Inventor MetaReader is licensed under the MIT license (see [LICENSE](LICENSE)).
+ExtrabbitCode MetaReader is licensed under the MIT license (see [LICENSE](LICENSE)).
 It uses the third-party components below. **Each component remains governed by its
 own license**; nothing in MetaReader's license adds restrictions to them.
 

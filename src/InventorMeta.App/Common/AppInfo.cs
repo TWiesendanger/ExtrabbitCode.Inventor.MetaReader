@@ -6,7 +6,7 @@ namespace ExtrabbitCode.Inventor.MetaReader.App.Common;
 /// <summary>Central app metadata for the title bar and the About dialog.</summary>
 internal static class AppInfo
 {
-    public const string Name = "ExtrabbitCode.Inventor.MetaReader";
+    public const string Name = "ExtrabbitCode MetaReader";
     public const string Tagline = "Read .ipt / .iam / .idw / .ipn / .stp metadata without Autodesk Inventor";
     public const string Description =
         "Inspect Autodesk Inventor and STEP metadata - iProperties, " +
@@ -30,6 +30,10 @@ internal static class AppInfo
     /// <summary>Newest first.</summary>
     public static readonly (string Version, string[] Notes)[] History =
     [
+        ("1.4.1.0", [
+            "The app is now called ExtrabbitCode MetaReader. Nothing else changes - your settings, recent files and cached 3D views carry over.",
+            "Generating a 3D view with Inventor now also works for a file opened from the command line with a relative path."
+        ]),
         ("1.4.0.0", [
             "iLogic: see whether a document carries rules, each rule's options and code, and which events trigger them - in the sidebar, a new iLogic tab, and the CLI ('invmeta ilogic', plus iLogic in 'info' and 'json').",
             "Light and dark theme are now honoured consistently across every dialog and surface - the What's new panel, Settings, the engine chooser, the samples gallery and more - including when the app theme differs from the Windows system theme.",
